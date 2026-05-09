@@ -1,0 +1,33 @@
+﻿using Contracts;
+using SearchService.Models;
+using System.Text.RegularExpressions;
+using Typesense;
+
+namespace SearchService.MessageHandlers
+{
+    public class QuestionUpdatedHandler(ITypesenseClient client)
+    {
+        public async Task HandleAsync(QuestionUpdated message)
+        {
+            //var doc = new SearchQuestion
+            //{
+            //    Id = message.QuestionId,
+            //    TItle = message.Title,
+            //    Content = StripHtml(message.Content),
+            //    Tags= message.Tags.ToArray(),
+            //};
+            //await client.UpdateDocument("questions", doc.Id, doc);
+            await client.UpdateDocument("questions", message.QuestionId, new
+            {
+                TItle = message.Title,
+                Content = StripHtml(message.Content),
+                Tags = message.Tags.ToArray(),
+            });
+        }
+
+        private static string StripHtml(string content)
+        {
+            return Regex.Replace(content, "<.*?>", string.Empty);
+        }
+    }
+}
