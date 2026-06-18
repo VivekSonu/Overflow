@@ -1,3 +1,4 @@
+using Common;
 using Microsoft.Extensions.DependencyInjection;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -33,22 +34,29 @@ builder.Services.AddTypesenseClient(Config =>
     };
 });
 
-
-builder.Services.AddOpenTelemetry().WithTracing(traceProviderBuilder =>
+await builder.UseWolverineWithRabbitMqAsync(opts =>
 {
-    traceProviderBuilder.SetResourceBuilder(ResourceBuilder.CreateDefault()
-        .AddService(builder.Environment.ApplicationName))
-    .AddSource("Wolverine");
-});
-
-builder.Host.UseWolverine(opts =>
-{
-    opts.UseRabbitMqUsingNamedConnection("messaging").AutoProvision();
     opts.ListenToRabbitQueue("questions.search", cfg =>
     {
-        cfg.BindExchange("questions");
+        cfg.BindExchange("questions"); 
     });
+    opts.ApplicationAssembly = typeof(Program).Assembly;
 });
+//builder.Services.AddOpenTelemetry().WithTracing(traceProviderBuilder =>
+//{
+//    traceProviderBuilder.SetResourceBuilder(ResourceBuilder.CreateDefault()
+//        .AddService(builder.Environment.ApplicationName))
+//    .AddSource("Wolverine");
+//});
+
+//builder.Host.UseWolverine(opts =>
+//{
+//    opts.UseRabbitMqUsingNamedConnection("messaging").AutoProvision();
+//    opts.ListenToRabbitQueue("questions.search", cfg =>
+//    {
+//        cfg.BindExchange("questions");
+//    });
+//});
 
 var app = builder.Build();
 

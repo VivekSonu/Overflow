@@ -1,10 +1,14 @@
-
+using Common;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using Polly;
 using QuestionService.Data;
 using QuestionService.Services;
+using RabbitMQ.Client;
+using RabbitMQ.Client.Exceptions;
+using System.Net.Sockets;
 using System.Threading.Tasks;
 using Wolverine;
 using Wolverine.RabbitMQ;
@@ -28,13 +32,14 @@ namespace QuestionService
             builder.Services.AddMemoryCache();
             builder.Services.AddScoped<TagService>();
 
-            builder.Services.AddAuthentication()
-                .AddKeycloakJwtBearer(serviceName: "keycloak", realm: "overflow", options => 
-                {
-                    options.RequireHttpsMetadata = false;
-                    options.Audience = "overflow";
+            builder.Services.AddKeyCloakAuthentication();
+            //builder.Services.AddAuthentication()
+            //    .AddKeycloakJwtBearer(serviceName: "keycloak", realm: "overflow", options => 
+            //    {
+            //        options.RequireHttpsMetadata = false;
+            //        options.Audience = "overflow";
                   
-                });
+            //    });
 
             builder.AddNpgsqlDbContext<QuestionDbContext>("questionDb");
 
@@ -45,11 +50,42 @@ namespace QuestionService
                 .AddSource("Wolverine");
             });
 
-            builder.Host.UseWolverine(opts =>
+            //var retryPolicy = Policy
+            //    .Handle<BrokerUnreachableException>()
+            //    .Or<SocketException>()
+            //    .WaitAndRetryAsync(
+            //     retryCount: 5,
+            //     retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
+            //     (exception, timeSpan, retryCount) =>
+            //     {
+            //         Console.WriteLine($"Retry attempt {retryCount} failed. Retrying in " +
+            //                            $"{timeSpan.Seconds} seconds.");
+            //     }
+            //    );
+
+            //await retryPolicy.ExecuteAsync(async () =>
+            //{
+            //    var endpoint=builder.Configuration.GetConnectionString("messaging")
+            //    ??throw new InvalidOperationException("messaging connection string not found");
+
+            //    var factory = new ConnectionFactory
+            //    {
+            //        Uri = new Uri(endpoint)
+            //    };
+            //    await using var connection=await factory.CreateConnectionAsync();
+            //});
+
+            await builder.UseWolverineWithRabbitMqAsync(opts =>
             {
-                opts.UseRabbitMqUsingNamedConnection("messaging").AutoProvision();
                 opts.PublishAllMessages().ToRabbitExchange("questions");
+                opts.ApplicationAssembly = typeof(Program).Assembly;
             });
+
+            //builder.Host.UseWolverine(opts =>
+            //{
+            //    opts.UseRabbitMqUsingNamedConnection("messaging").AutoProvision();
+            //    opts.PublishAllMessages().ToRabbitExchange("questions");
+            //});
 
             var app = builder.Build();
 

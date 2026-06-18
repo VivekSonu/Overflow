@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37111.16
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11806.211 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Overflow", "Overflow\Overflow.csproj", "{DFF6EC8E-31EE-49E6-6243-4F8FEC5C05A2}"
 EndProject
@@ -18,6 +18,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{A4ECC57F-1F87-46C9-9E08-5EB1D63F64D0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contracts", "Contracts\Contracts.csproj", "{123E3FA5-A320-43E7-A8E3-1B0CECC20E51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csproj", "{4246A37B-CB64-45DE-96AF-6039A0939D5F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -49,6 +51,10 @@ Global
 		{123E3FA5-A320-43E7-A8E3-1B0CECC20E51}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{123E3FA5-A320-43E7-A8E3-1B0CECC20E51}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{123E3FA5-A320-43E7-A8E3-1B0CECC20E51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4246A37B-CB64-45DE-96AF-6039A0939D5F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4246A37B-CB64-45DE-96AF-6039A0939D5F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4246A37B-CB64-45DE-96AF-6039A0939D5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4246A37B-CB64-45DE-96AF-6039A0939D5F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -57,6 +63,7 @@ Global
 		{C0370E21-F67B-43C8-A384-33ADDFEC334C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{FE84D629-8082-48CD-956A-B8746E3A1729} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{123E3FA5-A320-43E7-A8E3-1B0CECC20E51} = {A4ECC57F-1F87-46C9-9E08-5EB1D63F64D0}
+		{4246A37B-CB64-45DE-96AF-6039A0939D5F} = {A4ECC57F-1F87-46C9-9E08-5EB1D63F64D0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1A21103D-620C-4F27-B99C-DF47C1FFAFFF}
